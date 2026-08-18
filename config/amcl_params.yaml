@@ -1,0 +1,12 @@
+amcl:
+  ros__parameters:
+    min_particles: 500
+    max_particles: 2000
+    laser_max_range: 8.0
+    laser_model_type: "likelihood_field"
+    update_min_d: 0.15   # re-localize after 15cm of travel
+    update_min_a: 0.15   # or ~8.5 degrees of rotation
+    odom_frame_id: "odom"
+    base_frame_id: "base_footprint"
+    global_frame_id: "map"
+    set_initial_pose: true

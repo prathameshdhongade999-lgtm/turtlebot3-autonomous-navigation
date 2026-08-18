@@ -1,0 +1,52 @@
+# Nav2 stack tuning for TurtleBot3 (Waffle Pi footprint).
+# Trimmed to the parameters most worth understanding/tuning first;
+# see the Nav2 docs for the full parameter surface.
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      max_vel_x: 0.22
+      max_vel_theta: 1.0
+      acc_lim_x: 2.5
+      acc_lim_theta: 3.2
+      xy_goal_tolerance: 0.15
+      yaw_goal_tolerance: 0.2
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      width: 3
+      height: 3
+      resolution: 0.05
+      robot_radius: 0.17
+      plugins: ["obstacle_layer", "inflation_layer"]
+      inflation_layer:
+        inflation_radius: 0.30
+        cost_scaling_factor: 3.0
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0
+      resolution: 0.05
+      robot_radius: 0.17
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      inflation_layer:
+        inflation_radius: 0.55
+        cost_scaling_factor: 3.0
+
+planner_server:
+  ros__parameters:
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5
+      use_astar: true
+
+behavior_server:
+  ros__parameters:
+    recovery_plugins: ["spin", "backup", "wait"]
